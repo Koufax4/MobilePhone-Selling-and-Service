@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoMobile | Login & Signup</title>
+    <link rel="shortcut icon" href="assets/image/smartphone.png" type="image/svg+xml">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Specific styles for the new login page design -->
+    <style>
+        .login-page {
+            /* This ensures the content starts below the fixed header */
+            padding-top: 150px; 
+            padding-bottom: 100px;
+            min-height: 80vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: var(--bg-gainsboro); /* Soft pink background for the page */
+        }
+        .login-container {
+            max-width: 420px;
+            width: 100%;
+            padding: 40px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+            text-align: center;
+        }
+        .form-title {
+            font-family: var(--font-heading);
+            color: var(--deep-purple);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        .slide-controls {
+            display: flex;
+            height: 50px;
+            border: 1px solid var(--primary-pink);
+            border-radius: 50px; /* Fully rounded */
+            margin: 30px 0;
+            position: relative;
+        }
+        .slide-controls .slide {
+            width: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 1;
+            transition: color 0.3s ease;
+            color: var(--dark-pink);
+        }
+        .slide-controls .slider-tab {
+            position: absolute;
+            height: 100%;
+            width: 50%;
+            left: 0;
+            background: var(--primary-pink);
+            border-radius: 50px;
+            z-index: 0;
+            transition: left 0.4s ease;
+        }
+
+        /* State management with classes */
+        .login-container.signup-view .slider-tab { left: 50%; }
+        .login-container.signup-view .slide.signup { color: white; }
+        .login-container.signup-view .slide.login { color: var(--dark-pink); }
+        .login-container.login-view .slide.login { color: white; }
+        .login-container.login-view .slide.signup { color: var(--dark-pink); }
+
+        .form-inner .field {
+            margin-top: 20px;
+        }
+        .form-inner .field input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 1.6rem;
+            transition: var(--transition-fast);
+        }
+        .form-inner .field input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 3px hsla(330, 80%, 85%, 0.5);
+        }
+        .form-inner .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* Animation for confirm password field */
+        .field.confirm-password {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin-top: 0;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+        }
+        .login-container.signup-view .field.confirm-password {
+            max-height: 100px; /* Enough space for the field to appear */
+            opacity: 1;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader"></div></div>
+
+    <header class="header active" data-header> <!-- Header is active by default on this page for better visibility -->
+        <div class="container">
+            <a href="index.html" class="logo">Glam Phones</a>
+            <nav class="navbar" data-navbar>
+                <ul class="navbar-list">
+                    <li><a href="index.html" class="navbar-link">Home</a></li>
+                    <li><a href="product.html" class="navbar-link">Products</a></li>
+                    <li><a href="accessories.html" class="navbar-link">Accessories</a></li>
+                    <li><a href="About.html" class="navbar-link">About Us</a></li>
+                    <li><a href="Contact.html" class="navbar-link">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+               
+                    <i class='bx bx-shopping-bag'></i>
+                    <span class="cart-item-count">0</span>
+                </a>
+                <a href="Login.html" class="btn">Login</a>
+                <button class="nav-open-btn" aria-label="toggle menu">
+                    <i class='bx bx-menu'></i>
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section login-page">
+            <div class="login-container hidden login-view" id="authContainer">
+                <h2 class="form-title" id="formTitle">Login</h2>
+                
+                <div class="slide-controls">
+                    <label class="slide login" id="loginTab">Login</label>
+                    <label class="slide signup" id="signupTab">Signup</label>
+                    <div class="slider-tab"></div>
+                </div>
+
+                <form class="form-inner" id="authForm">
+                    <div class="field">
+                        <input type="email" placeholder="Email Address" id="authEmail" required />
+                    </div>
+                    <div class="field">
+                        <input type="password" placeholder="Password" id="authPassword" required />
+                    </div>
+                    <div class="field confirm-password">
+                        <input type="password" placeholder="Confirm password" id="confirmPassword" />
+                    </div>
+                    <button type="submit" class="btn" id="submitBtn">Login</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand hidden">
+                    <a href="index.html" class="logo">EchoMobile</a>
+                    <p class="footer-text">The ultimate destination for stylish, high-performance mobile technology. Find the device that speaks to you.</p>
+                    <ul class="social-list">
+                        <li><a href="#" class="social-link"><i class='bx bxl-facebook'></i></a></li>
+                        <li><a href="#" class="social-link"><i class='bx bxl-instagram'></i></a></li>
+                        <li><a href="#" class="social-link"><i class='bx bxl-twitter'></i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Shop</p>
+                    <ul>
+                        <li><a href="product.html" class="footer-link">All Products</a></li>
+                        <li><a href="accessories.html" class="footer-link">Accessories</a></li>
+                        <li><a href="#" class="footer-link">New Arrivals</a></li>
+                        <li><a href="#" class="footer-link">Sales & Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Company</p>
+                    <ul>
+                        <li><a href="About.html" class="footer-link">About Us</a></li>
+                        <li><a href="Contact.html" class="footer-link">Contact</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Stay Connected</p>
+                    <p class="footer-text">Subscribe to our newsletter to get the latest updates and special offers.</p>
+                    <form action="#" class="footer-form">
+                        <input type="email" name="email_address" placeholder="Enter your email" required class="footer-input">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EchoMobile. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>

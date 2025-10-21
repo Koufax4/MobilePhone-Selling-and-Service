@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoMobile | Home</title>
+    <link rel="shortcut icon" href="assets/image/smartphone.png" type="image/svg+xml">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- CSS specifically for the index.html two-column hero layout -->
+    <style>
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px; /* Allow the container to be wider for the columns */
+        }
+        .hero-content {
+            flex: 1.2;
+            text-align: left; /* Ensure text is left-aligned */
+        }
+        .hero-banner {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-banner img {
+            max-width: 320px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+        }
+        .hero-text {
+            margin-inline: 0; /* Remove auto margin to keep it left-aligned */
+        }
+
+        /* Responsive stacking for mobile */
+        @media (max-width: 992px) {
+            .hero .container {
+                flex-direction: column-reverse;
+                gap: 30px;
+            }
+            .hero-content {
+                text-align: center; /* Center the text only on smaller screens */
+            }
+            .hero-text {
+                margin-inline: auto; /* Re-center the text on smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div id="preloader"><div class="loader"></div></div>
+
+    <header class="header" data-header>
+        <div class="container">
+            <a href="index.html" class="logo">EchoMobile</a>
+            <nav class="navbar" data-navbar>
+                <ul class="navbar-list">
+                    <li><a href="index.html" class="navbar-link">Home</a></li>
+                    <li><a href="product.html" class="navbar-link">Products</a></li>
+                    <li><a href="accessories.html" class="navbar-link">Accessories</a></li>
+                    <li><a href="About.html" class="navbar-link">About Us</a></li>
+                    <li><a href="Contact.html" class="navbar-link">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <i class='bx bx-shopping-bag'></i><span class="cart-item-count">0</span></a>
+                <a href="Login.html" class="btn">Login</a>
+                <button class="nav-open-btn" aria-label="toggle menu"><i class='bx bx-menu'></i><i class='bx bx-x'></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content hidden">
+                        <h1 class="hero-title">Chic & Sleek Phones</h1>
+                        <p class="hero-text">
+                            Your phone is your most essential accessory. At Glam Phones, we celebrate the fusion of cutting-edge technology and sophisticated style. Our curated collection features devices that are not only powerful but beautifully crafted to complement your unique aesthetic. Discover the perfect phone that's as chic and sleek as you are.
+                        </p>
+                        <a href="product.html" class="btn">Shop The Collection</a>
+                    </div>
+                    <div class="hero-banner hidden">
+                        <img src="https://www.apple.com/v/iphone/home/cf/images/overview/consider_modals/camera/modal_stunning__d5whljci7v0i_large_2x.jpg" alt="A stylish phone on a soft, elegant background">
+                    </div>
+                </div>
+            </section>
+
+            <section class="section product">
+                <div class="container">
+                    <h2 class="section-title hidden">Our Full Collection</h2>
+                    <ul class="product-list">
+                        
+                        <li class="hidden">
+                            <div class="product-card" onclick="openModal({
+                                name: 'I Phone 17 Pro',
+                                price: 799.00,
+                                image: 'https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_17pro__0s6piftg70ym_large_2x.jpg',
+                                description: 'Experience elegance and power with the Rose Gold Phone. Featuring a stunning 6.1-inch display and an advanced dual-camera system, this phone is a true fashion statement.'
+                            })">
+                                <div class="card-banner"><img src="https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_17pro__0s6piftg70ym_large_2x.jpg" alt="Rose Gold Phone" class="img-cover"></div>
+                                <div class="card-content">
+                                    <h3 class="card-title"><a>I Phone 17 Pro</a></h3>
+                                    <span class="price">$799.00</span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="hidden">
+                             <div class="product-card" onclick="openModal({
+                                name: 'I Phone Air',
+                                price: 699.00,
+                                image: 'https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_air__f0t56fef3oey_large_2x.jpg',
+                                description: 'Embrace the soft and gentle hue of the Pastel Pink Phone. This device packs a powerful processor, a versatile triple-camera setup, and a long-lasting battery.'
+                            })">
+                                <div class="card-banner"><img src="https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_air__f0t56fef3oey_large_2x.jpg" alt="Pastel Pink Phone" class="img-cover"></div>
+                                <div class="card-content">
+                                    <h3 class="card-title"><a>I Phone Air</a></h3>
+                                    <span class="price">$699.00</span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="hidden">
+                             <div class="product-card" onclick="openModal({
+                                name: 'I Phone 17',
+                                price: 899.00,
+                                image: 'https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_17__ck7zzemcw37m_large_2x.jpg',
+                                description: 'Inspired by the beauty of cherry blossoms, this phone is a masterpiece of design. It boasts a pro-grade camera system and an immersive edge-to-edge display.'
+                            })">
+                                <div class="card-banner"><img src="https://www.apple.com/v/iphone/home/cf/images/overview/select/iphone_17__ck7zzemcw37m_large_2x.jpg" alt="Sakura Blossom Phone" class="img-cover"></div>
+                                <div class="card-content">
+                                    <h3 class="card-title"><a>I Phone 17</a></h3>
+                                    <span class="price">$899.00</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand hidden">
+                    <a href="index.html" class="logo">EchoMobile</a>
+                    <p class="footer-text">The ultimate destination for stylish, high-performance mobile technology. Find the device that speaks to you.</p>
+                    <ul class="social-list">
+                        <li><a href="#" class="social-link"><i class='bx bxl-facebook'></i></a></li>
+                        <li><a href="#" class="social-link"><i class='bx bxl-instagram'></i></a></li>
+                        <li><a href="#" class="social-link"><i class='bx bxl-twitter'></i></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Shop</p>
+                    <ul>
+                        <li><a href="product.html" class="footer-link">All Products</a></li>
+                        <li><a href="accessories.html" class="footer-link">Accessories</a></li>
+                        <li><a href="#" class="footer-link">New Arrivals</a></li>
+                        <li><a href="#" class="footer-link">Sales & Offers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Company</p>
+                    <ul>
+                        <li><a href="About.html" class="footer-link">About Us</a></li>
+                        <li><a href="Contact.html" class="footer-link">Contact</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Press</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-list hidden">
+                    <p class="footer-list-title">Stay Connected</p>
+                    <p class="footer-text">Subscribe to our newsletter to get the latest updates and special offers.</p>
+                    <form action="#" class="footer-form">
+                        <input type="email" name="email_address" placeholder="Enter your email" required class="footer-input">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 EchoMobile. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-image">
+                <img src="" alt="Product Image" id="modalImage">
+            </div>
+            <div class="modal-details">
+                <h3 id="modalTitle">Product Title</h3>
+                <p class="price" id="modalPrice">$0.00</p>
+                <p id="modalDescription">Product description goes here.</p>
+                <select><option>Select Storage</option><option>128GB</option><option>256GB</option></select>
+                <input type="number" value="1" min="1">
+                <button class="btn" id="modalAddToCartBtn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
